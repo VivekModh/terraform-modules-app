@@ -1,3 +1,6 @@
+<img width="1549" height="751" alt="image" src="https://github.com/user-attachments/assets/0b30d5ae-ecae-497f-9f53-42be71d1d243" />
+
+
 # Terraform Multi-Environment Infrastructure (Dev, Staging, Prod)
 
 This project provisions **AWS Infrastructure (EC2, S3, DynamoDB)** across **multiple environments (Development, Staging, Production)** using **Terraform** and a **modular approach**.
