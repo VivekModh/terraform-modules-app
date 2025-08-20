@@ -57,10 +57,6 @@ terraform-modules-app/
 │── provider.tf # AWS provider setup
 │── README.md # Documentation
 
-yaml
-Copy
-Edit
-
 ---
 
 ## ⚙️ Prerequisites
@@ -78,18 +74,9 @@ Edit
 git clone https://github.com/VivekModh/terraform-modules-app.git
 cd terraform-modules-app
 2. Initialize Terraform
-bash
-Copy
-Edit
 terraform init
 3. Plan Infrastructure
-bash
-Copy
-Edit
 terraform plan
 4. Apply Infrastructure
-bash
-Copy
-Edit
 terraform apply -auto-approve
 This will create Dev, Staging, and Production environments in one go. 🎉
