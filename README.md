@@ -1,19 +1,95 @@
-# 🌍 Terraform Multi-Environment Infrastructure
+# Terraform Multi-Environment Infrastructure (Dev, Staging, Prod)
 
-This repository manages **AWS infrastructure** using Terraform with reusable modules.  
-It provisions:
-- EC2 instances
-- S3 buckets
-- DynamoDB tables
+This project provisions **AWS Infrastructure (EC2, S3, DynamoDB)** across **multiple environments (Development, Staging, Production)** using **Terraform** and a **modular approach**.
 
-## 🔧 Features
-- Multi-environment setup (`dev`, `prod`)
-- Modular structure (EC2, S3, DynamoDB modules)
-- Environment-specific variables
-- State file isolation
+---
+
+## 📌 Project Overview
+
+Infrastructure as Code (IaC) is implemented using **Terraform modules**, making it easy to **reuse, manage, and scale** resources across environments.  
+
+The following AWS resources are created:
+
+- **EC2 Instances** 🖥️  
+- **S3 Buckets** 🪣  
+- **DynamoDB Tables** 📊  
+
+Environments supported:
+
+- **Development (dev)**  
+- **Staging (stg)**  
+- **Production (prd)**  
+
+All environments can be deployed **at once or independently**.
+
+---
+
+## 🖼️ Architecture
+
+![Architecture](./assets/architecture.png)
+
+**Explanation:**
+- You run Terraform from your **local system**.  
+- Terraform provisions AWS resources for **Dev, Staging, and Prod** environments.  
+- Each environment has its own isolated resources:
+  - **Dev**: EC2, S3, DynamoDB  
+  - **Staging**: EC2, S3, DynamoDB  
+  - **Prod**: Multiple EC2s, S3, DynamoDB  
+
+---
+
+## 📂 Project Structure
+
+terraform-modules-app/
+│── modules/ # Reusable modules for infra
+│ ├── ec2/ # EC2 module
+│ ├── s3/ # S3 module
+│ └── dynamodb/ # DynamoDB module
+│
+│── envs/ # Environment-specific configs
+│ ├── dev/ # Development environment
+│ ├── stg/ # Staging environment
+│ └── prd/ # Production environment
+│
+│── main.tf # Root Terraform file
+│── variables.tf # Input variables
+│── outputs.tf # Output values
+│── provider.tf # AWS provider setup
+│── README.md # Documentation
+
+yaml
+Copy
+Edit
+
+---
+
+## ⚙️ Prerequisites
+
+- [Terraform](https://developer.hashicorp.com/terraform/downloads) v1.x  
+- AWS Account  
+- AWS CLI configured (`aws configure`)  
+
+---
 
 ## 🚀 Usage
+
+### 1. Clone the Repository
 ```bash
-cd envs/dev
+git clone https://github.com/VivekModh/terraform-modules-app.git
+cd terraform-modules-app
+2. Initialize Terraform
+bash
+Copy
+Edit
 terraform init
-terraform apply
+3. Plan Infrastructure
+bash
+Copy
+Edit
+terraform plan
+4. Apply Infrastructure
+bash
+Copy
+Edit
+terraform apply -auto-approve
+This will create Dev, Staging, and Production environments in one go. 🎉
